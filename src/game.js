@@ -14456,6 +14456,19 @@ The team is at about ${Math.round(n * t * 100)}% of capacity until month end. Wh
           u = o.bottom + 12 + r < innerHeight;
         ((i.style.top = `${Math.max(12, u ? o.bottom + 12 : o.top - r - 12)}px`),
           (i.style.left = `${Math.min(innerWidth - s - 16, Math.max(16, o.left))}px`));
+        requestAnimationFrame(() => {
+          let a = t.getBoundingClientRect(),
+            b = i.getBoundingClientRect();
+          if (
+            b.left < a.right &&
+            b.right > a.left &&
+            b.top < a.bottom &&
+            b.bottom > a.top
+          ) {
+            let d = a.bottom + 12 + b.height <= innerHeight;
+            i.style.top = `${d ? a.bottom + 12 : Math.max(12, a.top - b.height - 12)}px`;
+          }
+        });
       }),
       e.passive && c("coachNext").focus());
   }
